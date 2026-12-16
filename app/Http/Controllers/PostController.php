@@ -15,6 +15,16 @@ class PostController extends Controller
         return view('posts.index', compact('posts'));
     }
 
+    public function show(Post $post)
+    {
+        $post->load(['user', 'category']);
+
+        // 古い順（同じ時刻なら、先に作られた順）
+        $replies = $post->replies()->with('user')->oldest()->orderBy('id')->get();
+
+        return view('posts.show', compact('post', 'replies'));
+    }
+
     public function edit(Post $post)
     {
         $this->authorize('update', $post);
