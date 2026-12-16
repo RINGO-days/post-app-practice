@@ -150,6 +150,16 @@ class ReplyTest extends TestCase
             ->assertSee('本文を入力してください。');
     }
 
+    public function test_入力欄にブラウザ標準の必須チェックを付けない(): void
+    {
+        $post = $this->makePost();
+
+        // required 属性があると、ブラウザの英語/標準メッセージが先に出て、日本語のエラーが見えなくなる
+        $this->actingAs($this->me)
+            ->get(route('posts.show', $post))
+            ->assertSee('<textarea id="content" name="content">', false);
+    }
+
     // 7. 空白だけ
     public function test_空白だけの本文は空として弾かれる(): void
     {
